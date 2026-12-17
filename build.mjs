@@ -1,0 +1,1 @@
+import fs from 'node:fs';fs.mkdirSync('dist/assets',{recursive:true});for(const file of ['index.html','style.css','app.js'])fs.copyFileSync(file,'dist/'+file);fs.cpSync('assets','dist/assets',{recursive:true});console.log('Built dist/');
