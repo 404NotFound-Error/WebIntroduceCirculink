@@ -6,3 +6,5 @@ dist/
 *.log
 .DS_Store
 /寒假_做网站/
+
+/assets/*.mp4

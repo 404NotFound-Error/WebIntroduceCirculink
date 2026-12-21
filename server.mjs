@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const allowed = new Set(['index.html', 'style.css', 'app.js', 'assets/forum-brochure.pdf', 'assets/forum-photo-1.png', 'assets/forum-photo-2.png', 'assets/forum-clip.mp4', 'assets/forum-recording.mp4']);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.pdf': 'application/pdf', '.png': 'image/png', '.mp4': 'video/mp4' };
+import { media } from './media.mjs';
+const allowed = new Set(['index.html', 'style.css', 'app.js', ...media]);
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.pdf': 'application/pdf', '.png': 'image/png', '.m4a': 'audio/mp4' };
 
 http.createServer((req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
@@ -19,7 +20,7 @@ http.createServer((req, res) => {
     let start = 0;
     let end = stat.size - 1;
     let status = 200;
-    // A single byte range supports browser seeking without buffering the video.
+    // A single byte range supports browser seeking without buffering the recording.
     if (req.headers.range && req.method === 'GET') {
       const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
       if (!match || (!match[1] && !match[2])) { res.writeHead(416, { ...headers, 'Content-Range': `bytes */${stat.size}` }).end(); return; }
